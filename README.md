@@ -98,7 +98,5 @@ bin/rails test           # tests du dossier test/ (contrôleurs)
 
 ## Déploiement
 
-- `Dockerfile` et `config/deploy.yml` pour Kamal. Le `Procfile` ne définit que le
-  processus `web`. Le champ `image` de `config/deploy.yml` est encore un placeholder
-  (`your-user/primes_services_ia`) et les serveurs ne sont pas renseignés : à compléter
-  avant le premier `kamal setup`.
+- Déploiement via Heroku. Kamal a été retiré du repo (`config/deploy.yml`, `.kamal/`,
+  `bin/kamal` supprimés). Le `Dockerfile` reste disponible pour un build manuel.

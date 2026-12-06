@@ -18,7 +18,7 @@
 - **JavaScript** : Importmap + Stimulus + Turbo
 - **PWA** : Service Worker + Manifest (pré-configuré)
 - **IA** : OpenAI API + NLP personnalisé
-- **Déploiement** : Kamal + Docker
+- **Déploiement** : Heroku (Docker)
 
 ---
 
