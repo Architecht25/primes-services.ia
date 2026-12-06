@@ -33,7 +33,7 @@ Fonctions réelles aujourd'hui :
 | Storage | AWS S3 (Active Storage) — pas de Cloudinary |
 | Emails | Resend (SMTP) |
 | Analytics | Google Analytics |
-| Déploiement | Landing page statique `site/` sur GitHub Pages (`www.primes-services.be`, workflow `pages.yml`). L'app Heroku `primes-services-ia` a été supprimée (2026-11-16) et l'app Rails n'est déployée nulle part ; Kamal retiré du repo |
+| Déploiement | Landing page statique `site/` sur GitHub Pages (`www.primes-services.be`, workflow `pages.yml`). L'app Rails est déployée via Heroku (sans job de déploiement dans la CI) ; Kamal retiré du repo |
 
 ## Commandes essentielles
 
@@ -53,13 +53,13 @@ bin/brakeman --no-pager --format text -w2   # Sécurité (seuil confidence mediu
 
 # Production
 # Le site public est la landing page statique (site/) servie par GitHub Pages.
-# L'app Rails n'est plus déployée nulle part (app Heroku supprimée le 2026-11-16, job CI retiré).
+# L'app Rails est déployée via Heroku, hors CI (le job `deploy` automatique a été retiré).
 # Dump Postgres final conservé en local par le user (hors repo).
 ```
 
 ## CI/CD
 
-`.github/workflows/ci.yml` : un seul job `test` (push/PR sur `main`/`develop`) — Postgres 16 en service, `bin/rails db:schema:load`, `bin/rails test`, puis `bin/brakeman -w2`. Le job `deploy` Heroku a été retiré : plus aucun déploiement automatique de l'app Rails.
+`.github/workflows/ci.yml` : un seul job `test` (push/PR sur `main`/`develop`) — Postgres 16 en service, `bin/rails db:schema:load`, `bin/rails test`, puis `bin/brakeman -w2`. Le job `deploy` Heroku a été retiré : le déploiement de l'app Rails sur Heroku n'est plus automatique.
 
 `.github/workflows/pages.yml` déploie la landing page statique (`site/`) sur GitHub Pages à chaque push sur `main` touchant `site/**`.
 
@@ -125,7 +125,7 @@ SecurityLog     — événements de sécurité (event_type, severity, ip_address
 - **Rubocop** : `rubocop-rails-omakase`, pas de règle custom ajoutée dans `.rubocop.yml`.
 - **Migrations/Rails** : conventions standard Rails, rien de spécifique observé (pas de règle d'équipe documentée dans le repo au-delà du linting).
 
-## Variables d'environnement (si l'app Rails est redéployée)
+## Variables d'environnement (app Rails sur Heroku)
 
 ```
 DATABASE_URL              # PostgreSQL
