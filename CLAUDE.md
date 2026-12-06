@@ -54,7 +54,6 @@ bin/brakeman --no-pager --format text -w2   # Sécurité (seuil confidence mediu
 # Production
 # Le site public est la landing page statique (site/) servie par GitHub Pages.
 # L'app Rails est déployée via Heroku, hors CI (le job `deploy` automatique a été retiré).
-# Dump Postgres final conservé en local par le user (hors repo).
 ```
 
 ## CI/CD
