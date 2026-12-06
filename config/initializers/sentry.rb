@@ -10,6 +10,10 @@ Sentry.init do |config|
   # Exclure les paramètres sensibles
   config.send_default_pii = false
 
+  # Sentry 7 active les logs structurés Rails par défaut : on garde le
+  # comportement précédent (erreurs et traces uniquement, pas de logs envoyés).
+  config.rails.structured_logging.enabled = false
+
   # Taux d'échantillonnage pour les traces de performance (10% en prod)
   config.traces_sample_rate = 0.1
 end
